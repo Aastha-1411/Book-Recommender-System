@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Recommender System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='recommend.css') }}">
+
+</head>
+<body>
+
+    <!-- ---------- Navbar ---------- -->
+      <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/">
+        📚 <span>My</span> Book Recommender
+      </a>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="/recommend">Recommend</a></li>
+      </ul>
+    </div>
+  </nav>
+
+    <!-- ---------- Header Section ---------- -->
+    <div class="header-section">
+        <h1>Recommend Books</h1>
+        <form action="/recommend" method="post">
+            <input name="user_input" type="text" placeholder="Enter a book title..." class="form-control mb-3">
+            <button type="submit" class="btn btn-lg">Get Recommendations</button>
+        </form>
+
+        {% if error %}
+            <div class="alert">{{ error }}</div>
+        {% endif %}
+    </div>
+
+    <!-- ---------- Recommended Books Grid ---------- -->
+    {% if data %}
+    <div class="book-grid">
+        {% for i in data %}
+            <div class="card">
+                <img class="card-img-top" src="{{ i[2] }}" alt="{{ i[0] }}">
+                <div class="card-body">
+                    <p>{{ i[0] }}</p>
+                    <h4>{{ i[1] }}</h4>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</body>
+</html>
